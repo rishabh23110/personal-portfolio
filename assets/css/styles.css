@@ -204,7 +204,7 @@ textarea {
 }
 
 .hero {
-  min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   align-items: center;
   padding-top: 7rem;
@@ -495,6 +495,9 @@ textarea {
 
 .profile-image {
   width: min(100%, 340px);
+  max-height: 340px;
+  border-radius: var(--radius);
+  object-fit: cover;
   filter: drop-shadow(0 24px 40px rgba(37, 217, 255, 0.16));
 }
 
@@ -698,6 +701,7 @@ textarea {
   outline: none;
   background: rgba(5, 7, 17, 0.46);
   color: var(--text);
+  font-size: 1rem;
   padding: 0.86rem 0.9rem;
   transition:
     border-color 180ms ease,
@@ -859,19 +863,28 @@ textarea {
 }
 
 @media (max-width: 780px) {
+  body {
+    background:
+      radial-gradient(circle at 12% 8%, rgba(37, 217, 255, 0.16), transparent 18rem),
+      radial-gradient(circle at 92% 2%, rgba(255, 93, 168, 0.12), transparent 16rem),
+      linear-gradient(135deg, #050711 0%, #07111f 48%, #090b18 100%);
+  }
+
   .navbar {
     min-height: 68px;
+    width: min(100% - 1rem, var(--max-width));
   }
 
   .nav-toggle {
     display: inline-block;
+    flex: 0 0 auto;
   }
 
   .nav-links {
     position: fixed;
     top: 68px;
-    right: 1rem;
-    left: 1rem;
+    right: 0.75rem;
+    left: 0.75rem;
     display: grid;
     padding: 0.8rem;
     border: 1px solid var(--line);
@@ -879,6 +892,8 @@ textarea {
     background: rgba(5, 7, 17, 0.95);
     box-shadow: var(--shadow);
     backdrop-filter: blur(18px);
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-12px);
@@ -894,20 +909,99 @@ textarea {
   }
 
   .nav-links a {
-    padding: 0.9rem;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    padding: 0.78rem 0.9rem;
   }
 
   .section {
-    width: min(100% - 1.25rem, var(--max-width));
-    padding: 5.5rem 0;
+    width: min(100% - 1rem, var(--max-width));
+    padding: 4.6rem 0;
+    scroll-margin-top: 76px;
   }
 
   .hero {
-    padding-top: 6rem;
+    min-height: auto;
+    padding-top: 5.25rem;
+    padding-bottom: 3.6rem;
+  }
+
+  .hero-grid {
+    gap: 1.4rem;
   }
 
   .hero h1 {
-    font-size: clamp(3.15rem, 16vw, 4.75rem);
+    max-width: 10ch;
+    font-size: clamp(2.8rem, 14vw, 4.2rem);
+  }
+
+  .hero h2 {
+    min-height: 3.6rem;
+    margin-top: 0.9rem;
+    font-size: clamp(1.22rem, 6vw, 1.7rem);
+  }
+
+  .hero-intro {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+
+  .hero-actions {
+    gap: 0.72rem;
+    margin-top: 1.4rem;
+  }
+
+  .btn {
+    min-height: 52px;
+  }
+
+  .hero-visual {
+    min-height: 300px;
+  }
+
+  .ai-orbit {
+    width: min(78vw, 320px);
+  }
+
+  .section-heading {
+    margin-bottom: 1.45rem;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.85rem, 9vw, 2.65rem);
+  }
+
+  .profile-card {
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  .profile-image {
+    width: min(100%, 260px);
+    aspect-ratio: 1;
+  }
+
+  .about-content,
+  .contact-form {
+    padding: 1rem;
+  }
+
+  .about-content p,
+  .project-card p {
+    font-size: 0.96rem;
+  }
+
+  .about-highlights,
+  .tech-stack {
+    gap: 0.45rem;
+  }
+
+  .about-highlights span,
+  .tech-stack span {
+    min-height: 32px;
+    font-size: 0.78rem;
+    padding: 0.28rem 0.58rem;
   }
 
   .hero-actions,
@@ -923,6 +1017,12 @@ textarea {
   .skills-grid,
   .projects-grid {
     grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .skill-card,
+  .project-card {
+    padding: 1rem;
   }
 
   .project-card {
@@ -932,36 +1032,106 @@ textarea {
 
 @media (max-width: 480px) {
   .brand span:last-child {
-    max-width: 148px;
+    max-width: 136px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.65rem;
+    font-size: 0.72rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.45rem, 13vw, 3.55rem);
+  }
+
   .hero h2 {
-    min-height: 4.4rem;
+    min-height: 3.9rem;
   }
 
   .hero-visual {
-    min-height: 320px;
+    min-height: 250px;
+  }
+
+  .ai-orbit {
+    width: min(76vw, 270px);
   }
 
   .core-chip {
-    width: 124px;
-    height: 124px;
+    width: 108px;
+    height: 108px;
+    border-radius: 22px;
   }
 
   .core-chip span {
-    font-size: 2.2rem;
+    font-size: 1.95rem;
   }
 
   .core-chip small {
-    bottom: 2rem;
+    bottom: 1.75rem;
+    font-size: 0.62rem;
+  }
+
+  .node {
+    width: 10px;
+    height: 10px;
+  }
+
+  .contact-info,
+  .contact-form {
+    padding: 0.78rem;
+  }
+
+  .contact-info a {
+    padding: 0.82rem;
+  }
+
+  .site-footer {
+    padding-inline: 1.2rem;
+    font-size: 0.9rem;
   }
 
   .assistant-button {
-    right: 0.9rem;
-    bottom: 0.9rem;
+    right: 0.8rem;
+    bottom: 0.8rem;
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero h1 {
+    font-size: 2.22rem;
+  }
+
+  .hero h2 {
+    font-size: 1.08rem;
+  }
+
+  .brand span:last-child {
+    max-width: 112px;
+  }
+
+  .section {
+    width: min(100% - 0.8rem, var(--max-width));
+  }
+}
+
+@media (hover: none) {
+  .btn:hover,
+  .nav-links a:hover,
+  .skill-card:hover,
+  .project-card:hover,
+  .contact-info a:hover,
+  .assistant-button:hover {
+    transform: none;
   }
 }
 
